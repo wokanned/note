@@ -1,0 +1,24 @@
+{
+	"nodes":[
+		{"id":"s0","type":"text","text":"信号传输\n## 两根线为什么要等长？","x":0,"y":0,"width":480,"height":102,"color":"5"},
+		{"id":"f0","type":"file","file":"对内等长示意图.png","x":0,"y":132,"width":479,"height":217},
+		{"id":"d0","type":"text","text":"线长差 → 到达时间差 → 接口时序裕量\n\n[[AI整理后文档/PCB设计学习笔记#特征阻抗匹配和绕等长分别用来干什么？|对照等长与阻抗匹配]]","x":0,"y":442,"width":480,"height":135},
+		{"id":"s1","type":"text","text":"换层与回流\n## 信号换层，回流从哪里走？","x":620,"y":0,"width":480,"height":102,"color":"6"},
+		{"id":"f1","type":"file","file":"image/PCB_Engine/1786438520380.png","x":620,"y":132,"width":474,"height":285},
+		{"id":"d1","type":"text","text":"参考地层改变 → 回流也要换层 → 检查附近的地孔\n\n[[AI整理后文档/PCB设计学习笔记#过孔对高速信号的影响|追踪换层处的回流]]","x":620,"y":442,"width":480,"height":135},
+		{"id":"s2","type":"text","text":"供电与去耦\n## 电源脚旁的电容怎么供电？","x":1240,"y":0,"width":480,"height":102,"color":"4"},
+		{"id":"f2","type":"file","file":"image/PCB_Engine/1786537850442.png","x":1240,"y":132,"width":480,"height":121},
+		{"id":"d2","type":"text","text":"负载电流突变 → 就近补充电荷 → 检查去耦回路\n\n[[AI整理后文档/PCB设计学习笔记#电容（Capacitor）专题：标识、容抗、滤波与去耦|查看去耦电容的工作原理]]","x":1240,"y":442,"width":480,"height":135},
+		{"id":"s3","type":"text","text":"功率与散热\n## MOS 管导通后，热从哪里走？","x":1860,"y":0,"width":480,"height":102,"color":"2"},
+		{"id":"f3","type":"file","file":"MOS管基础下图片.png","x":1860,"y":132,"width":480,"height":265},
+		{"id":"d3","type":"text","text":"导通电流 → 导通损耗 → 封装与板上铜面的热通路\n\n[[AI整理后文档/PCB设计学习笔记#半导体开关器件：三极管与 MOS|从器件符号读到功率级布局]] · [[AI整理后文档/PCB学习知识点关系.canvas|展开知识关系图]]","x":1860,"y":442,"width":480,"height":135},
+		{"text":"### 回流路径：电流怎样回到起点？\n\n换层时，沿参考平面找信号电流的返回通路；去耦时，从电容出发，经过芯片电源脚和地脚，再回到电容。两次都要找完整回路。\n\n[[AI整理后文档/PCB学习知识点关系.canvas|查看其他跨主题关系]]","type":"text","id":"return-loop","x":920,"y":752,"width":490,"height":185}
+	],
+	"edges":[
+		{"id":"e1","fromNode":"s0","fromSide":"right","toNode":"s1","toSide":"left","label":"阅读顺序"},
+		{"id":"e2","fromNode":"s1","fromSide":"right","toNode":"s2","toSide":"left","label":"阅读顺序"},
+		{"id":"e3","fromNode":"s2","fromSide":"right","toNode":"s3","toSide":"left","label":"阅读顺序"},
+		{"id":"signal-return","fromNode":"d1","fromSide":"bottom","toNode":"return-loop","toSide":"left","label":"换参考层时，回流在哪里换层？"},
+		{"id":"supply-return","fromNode":"d2","fromSide":"bottom","toNode":"return-loop","toSide":"right","label":"瞬态电流如何回到电容？"}
+	]
+}

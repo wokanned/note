@@ -1,0 +1,29 @@
+{
+	"nodes":[
+		{"id":"signal","type":"text","text":"### 走线末端为什么有反射？\n\n先比较边沿时间和传播时延。需要按传输线分析时，沿线检查截面、换层和负载端；时序偏差另看同组走线的传播时间。\n\n[[AI整理后文档/PCB设计学习笔记#端接电阻|源端与末端端接]] · [[AI整理后文档/PCB设计学习笔记#特征阻抗匹配和绕等长分别用来干什么？|阻抗与等长]]","x":0,"y":0,"width":425,"height":236,"color":"5"},
+		{"id":"change","type":"text","text":"### 信号换层后，回流在哪里换层？\n\n先找出信号前后各参考哪一层。若前后参考两个地层，检查信号过孔附近是否有连接两层地的通路。\n\n[[AI整理后文档/PCB设计学习笔记#过孔对高速信号的影响|换层与缝合地孔]] · [[AI整理后文档/PCB设计学习笔记#EMC / EMI / EMS|干扰与抗扰度]]","x":1700,"y":0,"width":425,"height":236,"color":"6"},
+		{"id":"power","type":"text","text":"### 功率级为什么又热又有尖峰？\n\n稳态时沿铜路和 MOSFET 检查导通损耗；切换瞬间则要追踪快速变化的电流经过哪些走线、过孔和回流段。\n\n[[AI整理后文档/PCB设计学习笔记#半导体开关器件：三极管与 MOS|MOSFET 的导通条件]] · [[AI整理后文档/PCB设计学习笔记#PCB设计、制板与布局规范|铜宽与温升]]","x":0,"y":760,"width":425,"height":236,"color":"2"},
+		{"id":"local","type":"text","text":"### 电容就在芯片旁，供电为什么还会抖？\n\n找出电源脚和地脚，沿两端走线追到电容。再看工作电压下的有效容量和实际阻抗，分别判断供电路径与器件选型的影响。\n\n[[AI整理后文档/PCB设计学习笔记#电容（Capacitor）专题：标识、容抗、滤波与去耦|去耦、ESR 与 RC 滤波]] · [[AI整理后文档/PCB设计学习笔记#五、采购与安装备忘|实际容量与选型]]","x":1700,"y":760,"width":425,"height":236,"color":"4"},
+		{"id":"reference","type":"text","text":"### 参考平面\n\n走线与参考面的间距参与决定特征阻抗；参考面上的缺口还可能迫使高频回流绕行。\n\n[[AI整理后文档/PCB设计学习笔记#高速信号定义与特性阻抗|特征阻抗]] · [[AI整理后文档/PCB设计学习笔记#高速六层板叠层顺序|对照叠层]]","x":855,"y":12,"width":415,"height":202},
+		{"id":"return","type":"text","text":"### 回流路径\n\n信号电流与供电电流各自形成闭合回路。画出返回路径，就能看出哪里绕远，哪里与敏感电路共用一段铜。\n\n[[AI整理后文档/PCB设计学习笔记#什么时候需要单点接地？|共用回路与分区]] · [[AI整理后文档/PCB设计学习笔记#过孔对高速信号的影响|检查平面缺口]]","x":1700,"y":390,"width":425,"height":188},
+		{"id":"inductance","type":"text","text":"### 回路寄生电感\n\n电流变化越快，相同回路电感产生的瞬态电压越大。分析开关尖峰和去耦效果时，都要同时看去程与回程。\n\n[[AI整理后文档/PCB设计学习笔记#阻抗的两类：寄生阻抗与特征阻抗|寄生阻抗与特征阻抗的区别]]","x":855,"y":769,"width":415,"height":211},
+		{"id":"area","type":"text","text":"### 回路面积\n\n把去程和回程一起描出来，检查两者在哪里分开。对于快速变化的电流，绕行会改变回路电感，也可能增加辐射。\n\n[[AI整理后文档/PCB设计学习笔记#EMC / EMI / EMS|EMI 与 EMC]]","x":855,"y":392,"width":415,"height":185},
+		{"id":"thermal","type":"text","text":"### 焊盘与过孔的热通路\n\n从发热器件沿封装、裸露焊盘、过孔到各层铜面追热量。焊盘网络、孔工艺和钢网开口要结合封装要求核对。\n\n[[AI整理后文档/PCB设计学习笔记#过孔(via)专题：走线判断与散热、换层|散热过孔]] · [[AI整理后文档/PCB设计学习笔记#器件封装相关|封装与装配]]","x":0,"y":391,"width":425,"height":190},
+		{"id":"imp","type":"file","file":"特性阻抗的影响因素.png","x":-460,"y":0,"width":359,"height":186},
+		{"id":"stitch","type":"file","file":"image/PCB_Engine/1786438520380.png","x":2330,"y":0,"width":359,"height":216},
+		{"id":"dec","type":"file","file":"image/PCB_Engine/1786537850442.png","x":2330,"y":760,"width":360,"height":91},
+		{"id":"mos","type":"file","file":"MOS管基础下图片.png","x":-480,"y":779,"width":360,"height":199}
+	],
+	"edges":[
+		{"id":"signal-reference","fromNode":"signal","fromSide":"right","toNode":"reference","toSide":"left","label":"走线参考哪层？"},
+		{"id":"change-reference","fromNode":"change","fromSide":"left","toNode":"reference","toSide":"right","label":"参考层改变"},
+		{"id":"change-return","fromNode":"change","fromSide":"bottom","toNode":"return","toSide":"top","label":"信号的回程怎么走？"},
+		{"id":"local-return","fromNode":"local","fromSide":"top","toNode":"return","toSide":"bottom","label":"电流如何回到电容？"},
+		{"id":"return-area","fromNode":"return","fromSide":"left","toNode":"area","toSide":"right","label":"绕行扩大回路"},
+		{"id":"reference-area","fromNode":"reference","fromSide":"bottom","toNode":"area","toSide":"top","label":"平面缺口可迫使绕行"},
+		{"id":"area-inductance","fromNode":"area","fromSide":"bottom","toNode":"inductance","toSide":"top","label":"路径几何影响电感"},
+		{"id":"power-inductance","fromNode":"power","fromSide":"right","toNode":"inductance","toSide":"left","label":"开关尖峰"},
+		{"id":"local-inductance","fromNode":"local","fromSide":"left","toNode":"inductance","toSide":"right","label":"限制瞬态供流"},
+		{"id":"power-thermal","fromNode":"power","fromSide":"top","toNode":"thermal","toSide":"bottom","label":"损耗产生的热往哪走？"}
+	]
+}
